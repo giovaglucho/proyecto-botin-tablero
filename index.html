@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es-AR" data-pagina="86e2836acb15">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Proyecto Botín · Tablero</title>
+<link rel="stylesheet" href="web.css?v=13c5b2b8f4">
+<link rel="stylesheet" href="estilo.css?v=4316458bf2">
+</head>
+<body class="cerrado">
+<div id="cerradura">
+  <form id="cerradura-form" autocomplete="on">
+    <h1>Proyecto Botín · Tablero</h1>
+    <p>El tablero está cifrado. Escribí la contraseña para abrirlo.</p>
+    <input type="text" name="usuario" value="tablero" autocomplete="username" hidden>
+    <input id="cerradura-clave" type="password" name="clave" autocomplete="current-password" required aria-label="Contraseña" placeholder="Contraseña">
+    <label><input id="cerradura-recordar" type="checkbox" checked> Recordar en este dispositivo</label>
+    <button type="submit">Abrir</button>
+    <p id="cerradura-aviso" class="tb-note" role="status"></p>
+  </form>
+</div>
+<main id="tablero">
+<div class="tb">
+  <header class="tb-head" id="cabecera">
+    <h1 class="tb-title">Proyecto Botín · Tablero</h1>
+    <p class="tb-lede" data-draw="frase" data-source="resumen">—</p>
+    <p class="tb-fresh" data-solo-claude>Datos actualizados <span data-draw="fresco" data-source="resumen">—</span>. Se actualizan cada vez que Dirección publica un avance.</p>
+    <p class="tb-fresh tb-senal" data-solo-web data-draw="senal" role="status"></p>
+  </header>
+
+  <nav class="tb-tabs" role="tablist" aria-label="Vistas del tablero">
+    <button class="tb-tab" role="tab" data-tab="ahora" aria-selected="false" data-solo-web>Ahora</button>
+    <button class="tb-tab" role="tab" data-tab="resumen" aria-selected="true">Resumen</button>
+    <button class="tb-tab" role="tab" data-tab="agentes" aria-selected="false">Agentes</button>
+    <button class="tb-tab" role="tab" data-tab="codigo" aria-selected="false">Código</button>
+    <button class="tb-tab" role="tab" data-tab="juego" aria-selected="false">Juego en vivo</button>
+    <button class="tb-tab" role="tab" data-tab="assets" aria-selected="false">Arte y assets</button>
+    <button class="tb-tab" role="tab" data-tab="calidad" aria-selected="false">Pruebas</button>
+    <button class="tb-tab" role="tab" data-tab="direccion" aria-selected="false">Oficina del Director</button>
+    <button class="tb-tab" role="tab" data-tab="conocimiento" aria-selected="false">Conocimiento</button>
+  </nav>
+
+  <!-- 0. AHORA (solo en la copia web) -->
+  <section class="tb-view" id="ahora" role="tabpanel" aria-label="Ahora" data-solo-web hidden>
+    <div class="tb-vivo" data-draw="vivo" data-source="resumen parecido pedido capturas pruebas rendimiento decisiones errores">
+      <div class="tb-barra" id="paneles-barra">
+        <span class="tb-en-vivo"><i class="tb-luz tb-vive"></i> EN VIVO</span>
+        <span class="tb-barra-sp"></span>
+        <details class="tb-menu"><summary>Paneles<span class="tb-menu-n"></span></summary><div class="tb-menu-lista"></div></details>
+        <button class="tb-btn" data-acc="restaurar" title="Vuelve al orden y tamaño de fábrica">Restaurar</button>
+        <button class="tb-btn" data-acc="pantalla" title="Pantalla completa, para dejarlo en un monitor">Pantalla completa</button>
+      </div>
+      <div class="tb-paneles" id="paneles-grilla"></div>
+      <p class="tb-note tb-solo-compu">Tip: agarrá un panel por el ⠿ para moverlo, estiralo desde la esquina o sacalo con la ✕. Queda guardado en este aparato.</p>
+    </div>
+  </section>
+
+  <!-- 1. RESUMEN -->
+  <section class="tb-view" id="resumen" role="tabpanel" aria-label="Resumen">
+    <div class="tb-kpis">
+      <article class="tb-card" id="kpi-etapa" data-embeddable>
+        <h3 class="tb-kpi-label">Etapa en curso</h3>
+        <p class="tb-kpi-num"><span data-draw="campo" data-source="resumen" data-field="etapa_actual" data-row="0">—</span><small> de <span data-draw="campo" data-source="resumen" data-field="etapas_total" data-row="0">—</span></small></p>
+        <p class="tb-kpi-sub" data-draw="campo" data-source="resumen" data-field="etapa_nombre" data-row="0" data-fmt="texto">—</p>
+      </article>
+      <article class="tb-card" id="kpi-andan" data-embeddable>
+        <h3 class="tb-kpi-label">Cosas del plan que andan</h3>
+        <p class="tb-kpi-num"><span data-draw="campo" data-source="resumen" data-field="andan" data-row="0">—</span><small> de <span data-draw="campo" data-source="resumen" data-field="total_cosas" data-row="0">—</span></small></p>
+        <p class="tb-kpi-sub"><span data-draw="campo" data-source="resumen" data-field="a_medias" data-row="0">—</span> a medias · avance <span data-draw="campo" data-source="resumen" data-field="avance_pct" data-row="0" data-fmt="pct">—</span></p>
+        <div data-draw="barra-avance" data-source="resumen"></div>
+      </article>
+      <article class="tb-card" id="kpi-parecido" data-embeddable>
+        <h3 class="tb-kpi-label">Parecido con el original</h3>
+        <p class="tb-kpi-num" data-draw="campo" data-source="resumen" data-field="parecido_pct" data-row="0" data-fmt="pct">—</p>
+        <p class="tb-kpi-sub">Meta: 90 %. Se mide jugando, no leyendo el código.</p>
+      </article>
+      <article class="tb-card" id="kpi-salud" data-embeddable>
+        <h3 class="tb-kpi-label">Salud del proyecto</h3>
+        <p class="tb-kpi-num" data-draw="campo-chip" data-source="resumen" data-field="salud" data-row="0">—</p>
+        <p class="tb-kpi-sub" data-draw="campo" data-source="resumen" data-field="salud_motivo" data-row="0" data-fmt="texto">—</p>
+      </article>
+    </div>
+
+    <div class="tb-grid2">
+      <article class="tb-card" id="etapas-card" data-embeddable>
+        <h2>Las 8 etapas</h2>
+        <p class="tb-note">Cada etapa es una lista de cosas que un jugador tiene que poder hacer. Una cosa anda solo si se jugó a mano en el juego compilado.</p>
+        <div class="tb-leyenda"><span><i class="tb-dot" style="background:var(--color-ok)"></i>Andan</span><span><i class="tb-dot" style="background:var(--color-warn)"></i>A medias</span><span><i class="tb-dot" style="background:color-mix(in srgb,var(--color-fg) 14%,transparent)"></i>Faltan</span></div>
+        <div class="tb-etapas" data-draw="etapas" data-source="etapas"></div>
+      </article>
+      <article class="tb-card" id="hitos-card" data-embeddable>
+        <div class="tb-card-top"><h2>Lo que hay que poder hacer</h2>
+          <div class="tb-seg-ctl" id="hitos-etapas" role="group" aria-label="Elegir etapa">
+            <button data-etapa="1" aria-pressed="false">1</button><button data-etapa="2" aria-pressed="false">2</button><button data-etapa="3" aria-pressed="false">3</button><button data-etapa="4" aria-pressed="false">4</button><button data-etapa="5" aria-pressed="false">5</button><button data-etapa="6" aria-pressed="false">6</button><button data-etapa="7" aria-pressed="false">7</button><button data-etapa="8" aria-pressed="false">8</button>
+          </div></div>
+        <p class="tb-note" data-draw="hitos-titulo" data-source="hitos">—</p>
+        <ul class="tb-lista" data-draw="hitos" data-source="hitos resumen"></ul>
+      </article>
+    </div>
+
+    <div class="tb-grid2">
+      <article class="tb-card" id="salud-card" data-embeddable>
+        <h2>Cómo está la casa</h2>
+        <dl class="tb-dl">
+          <dt>Pruebas automáticas</dt><dd><span data-draw="campo" data-source="resumen" data-field="pruebas_correctas" data-row="0">—</span> de <span data-draw="campo" data-source="resumen" data-field="pruebas_total" data-row="0">—</span> pasan · <span class="tb-muted" data-draw="campo" data-source="resumen" data-field="pruebas_fecha" data-row="0" data-fmt="hace">—</span></dd>
+          <dt>Juego compilado</dt><dd><span data-draw="campo" data-source="resumen" data-field="juego_compilado_fecha" data-row="0" data-fmt="fecha">—</span> <span class="tb-muted">(desde ahí no se volvió a compilar)</span></dd>
+          <dt>Archivos sin guardar</dt><dd><span data-draw="campo" data-source="resumen" data-field="archivos_sin_guardar" data-row="0">—</span> <span class="tb-muted">cambiados y todavía sin commit</span></dd>
+          <dt>Commits sin subir</dt><dd><span data-draw="campo" data-source="resumen" data-field="commits_sin_subir" data-row="0">—</span> <span class="tb-muted">guardados solo en esta computadora</span></dd>
+          <dt>Peso de la ciudad</dt><dd><span data-draw="campo" data-source="resumen" data-field="triangulos" data-row="0" data-fmt="corto">—</span> de <span data-draw="campo" data-source="resumen" data-field="tope_triangulos" data-row="0" data-fmt="corto">—</span> triángulos · <span data-draw="campo" data-source="resumen" data-field="mallas" data-row="0">—</span> de <span data-draw="campo" data-source="resumen" data-field="tope_mallas" data-row="0">—</span> mallas<div class="tb-tope" data-draw="tope" data-source="resumen"></div></dd>
+          <dt>Cuadros por segundo</dt><dd data-draw="campo" data-source="resumen" data-field="fps" data-row="0" data-fmt="fps">—</dd>
+          <dt>Errores abiertos</dt><dd><span data-draw="campo" data-source="resumen" data-field="errores_abiertos" data-row="0">—</span> · graves: <span data-draw="campo" data-source="resumen" data-field="errores_graves" data-row="0">—</span></dd>
+          <dt>Decisiones para vos</dt><dd><span data-draw="campo" data-source="resumen" data-field="decisiones_pendientes" data-row="0">—</span> <span class="tb-muted">en la Oficina del Director</span></dd>
+        </dl>
+      </article>
+      <article class="tb-card" id="actividad-card" data-embeddable>
+        <h2>Actividad reciente</h2>
+        <ul class="tb-lista" data-draw="actividad" data-source="actividad"></ul>
+      </article>
+    </div>
+
+    <article class="tb-card" id="riesgos-card" data-embeddable>
+      <h2>Riesgos</h2>
+      <div class="tb-scroll"><table class="tb-table" data-source="riesgos" data-row-key="id">
+        <thead><tr><th data-field="nivel">Nivel</th><th data-field="titulo">Riesgo</th><th data-field="depto">Departamento</th><th data-field="mitigacion">Qué hacemos</th></tr></thead>
+        <tbody data-draw="t-riesgos"></tbody></table></div>
+    </article>
+  </section>
+
+  <!-- 2. AGENTES -->
+  <section class="tb-view" id="agentes" role="tabpanel" aria-label="Agentes" hidden>
+    <p class="tb-intro">Ocho departamentos con un responsable cada uno. Cada uno toca solo sus carpetas. Los especialistas se suman cuando hace falta.</p>
+    <div class="tb-kpis">
+      <article class="tb-card" id="kpi-trabajando" data-embeddable><h3 class="tb-kpi-label">Agentes trabajando ahora</h3><p class="tb-kpi-num"><span data-draw="campo" data-source="resumen" data-field="agentes_trabajando" data-row="0">—</span><small> de <span data-draw="campo" data-source="resumen" data-field="agentes_total" data-row="0">—</span></small></p></article>
+      <article class="tb-card" id="kpi-tareas" data-embeddable><h3 class="tb-kpi-label">Tareas abiertas</h3><p class="tb-kpi-num" data-draw="campo" data-source="resumen" data-field="tareas_abiertas" data-row="0">—</p><p class="tb-kpi-sub"><span data-draw="campo" data-source="resumen" data-field="tareas_en_curso" data-row="0">—</span> en curso</p></article>
+      <article class="tb-card" id="kpi-uso" data-embeddable><h3 class="tb-kpi-label">Uso semanal del plan</h3><p class="tb-kpi-num" data-draw="campo" data-source="resumen" data-field="uso_semanal" data-row="0" data-fmt="pct0">—</p><p class="tb-kpi-sub">Últimas 5 horas: <span data-draw="campo" data-source="resumen" data-field="uso_cinco_horas" data-row="0" data-fmt="pct0">—</span></p></article>
+    </div>
+    <article class="tb-card" id="deptos-card" data-embeddable>
+      <h2>Departamentos</h2>
+      <div class="tb-deptos" data-draw="deptos" data-source="departamentos"></div>
+    </article>
+    <article class="tb-card" id="tareas-card" data-embeddable>
+      <div class="tb-card-top"><h2>Tareas</h2><select class="dash-select" data-draw="filtro-depto" data-source="departamentos" aria-label="Filtrar por departamento"></select></div>
+      <div class="tb-kanban" data-draw="tareas" data-source="tareas"></div>
+    </article>
+    <div class="tb-grid2">
+      <article class="tb-card" id="agentes-card" data-embeddable>
+        <h2>Agentes</h2>
+        <div class="tb-scroll tb-alto"><table class="tb-table" data-source="agentes" data-row-key="id">
+          <thead><tr><th data-field="nombre">Agente</th><th data-field="depto">Departamento</th><th data-field="estado">Estado</th><th data-field="tarea">Tarea</th><th data-field="corridas_7d" class="tb-n">Veces (7 días)</th><th data-field="ultima_actividad">Última vez</th></tr></thead>
+          <tbody data-draw="t-agentes"></tbody></table></div>
+      </article>
+      <article class="tb-card" id="recursos-card" data-embeddable>
+        <h2>Uso de recursos</h2>
+        <p class="tb-note">Cuánto del plan de Claude se gastó. Cuando llega a 100 % el trabajo se corta hasta que reinicia.</p>
+        <div class="tb-hbars" data-draw="recursos" data-source="recursos"></div>
+        <h2 style="margin-top:var(--cds-gap-md)">Veces que trabajó cada departamento (7 días)</h2>
+        <div class="tb-hbars" data-draw="corridas" data-source="corridas_depto"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. CÓDIGO -->
+  <section class="tb-view" id="codigo" role="tabpanel" aria-label="Código" hidden>
+    <div class="tb-kpis">
+      <article class="tb-card" id="kpi-sin-guardar" data-embeddable><h3 class="tb-kpi-label">Archivos sin guardar</h3><p class="tb-kpi-num" data-draw="campo" data-source="resumen" data-field="archivos_sin_guardar" data-row="0">—</p><p class="tb-kpi-sub">cambiados desde el último commit</p></article>
+      <article class="tb-card" id="kpi-lineas" data-embeddable><h3 class="tb-kpi-label">Líneas sumadas y quitadas</h3><p class="tb-kpi-num"><span data-draw="campo" data-source="codigo_totales" data-field="mas" data-row="0" data-fmt="signo">—</span><small> / −<span data-draw="campo" data-source="codigo_totales" data-field="menos" data-row="0">—</span></small></p></article>
+      <article class="tb-card" id="kpi-sin-subir" data-embeddable><h3 class="tb-kpi-label">Commits sin subir</h3><p class="tb-kpi-num" data-draw="campo" data-source="resumen" data-field="commits_sin_subir" data-row="0">—</p><p class="tb-kpi-sub">solo en esta computadora</p></article>
+      <article class="tb-card" id="kpi-ramas" data-embeddable><h3 class="tb-kpi-label">Ramas</h3><p class="tb-kpi-num" data-draw="campo" data-source="ramas_total">—</p><p class="tb-kpi-sub">en esta computadora y en GitHub</p></article>
+    </div>
+    <article class="tb-card" id="commits-dia-card" data-embeddable>
+      <h2>Commits por día (últimas 3 semanas)</h2>
+      <div class="tb-chart" data-draw="commits-dia" data-source="commits_dia"></div>
+    </article>
+    <article class="tb-card" id="archivos-card" data-embeddable>
+      <div class="tb-card-top"><h2>Archivos sin guardar</h2><select class="dash-select" data-draw="filtro-area" data-source="archivos" aria-label="Filtrar por área"></select></div>
+      <p class="tb-note">Tocá un archivo para ver qué cambió.</p>
+      <div class="tb-scroll tb-alto"><table class="tb-table" data-source="archivos" data-row-key="ruta">
+        <thead><tr><th data-field="ruta">Archivo</th><th data-field="estado">Estado</th><th data-field="area">Área</th><th data-field="depto">Dueño</th><th data-field="mas" class="tb-n">+</th><th data-field="menos" class="tb-n">−</th></tr></thead>
+        <tbody data-draw="t-archivos"></tbody></table></div>
+    </article>
+    <article class="tb-card" id="diff-card" data-embeddable>
+      <h2>Qué cambió</h2>
+      <div data-draw="diff" data-source="diffs"></div>
+    </article>
+    <div class="tb-grid2">
+      <article class="tb-card" id="commits-card" data-embeddable>
+        <h2>Commits</h2>
+        <div class="tb-scroll tb-alto"><table class="tb-table" data-source="commits" data-row-key="hash">
+          <thead><tr><th data-field="fecha">Fecha</th><th data-field="mensaje">Mensaje</th><th data-field="archivos" class="tb-n">Archivos</th><th data-field="subido">En GitHub</th></tr></thead>
+          <tbody data-draw="t-commits"></tbody></table></div>
+      </article>
+      <article class="tb-card" id="ramas-card" data-embeddable>
+        <h2>Ramas</h2>
+        <div class="tb-scroll"><table class="tb-table" data-source="ramas" data-row-key="rama">
+          <thead><tr><th data-field="rama">Rama</th><th data-field="donde">Dónde</th><th data-field="adelante_de_main" class="tb-n">Adelante de main</th><th data-field="atras_de_main" class="tb-n">Atrás de main</th><th data-field="fecha">Último cambio</th></tr></thead>
+          <tbody data-draw="t-ramas"></tbody></table></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. JUEGO EN VIVO -->
+  <section class="tb-view" id="juego" role="tabpanel" aria-label="Juego en vivo" hidden>
+    <div class="tb-kpis">
+      <article class="tb-card" id="kpi-compilado" data-embeddable><h3 class="tb-kpi-label">Último juego compilado</h3><p class="tb-kpi-num" data-draw="campo" data-source="resumen" data-field="juego_compilado_fecha" data-row="0" data-fmt="dia">—</p><p class="tb-kpi-sub" data-draw="campo" data-source="resumen" data-field="juego_compilado_fecha" data-row="0" data-fmt="hace">—</p></article>
+      <article class="tb-card" id="kpi-compilacion" data-embeddable><h3 class="tb-kpi-label">Última compilación</h3><p class="tb-kpi-num" data-draw="campo-chip" data-source="compilaciones" data-field="resultado" data-row="0">—</p></article>
+      <article class="tb-card" id="kpi-partidas" data-embeddable><h3 class="tb-kpi-label">Partidas anotadas</h3><p class="tb-kpi-num" data-draw="campo" data-source="partidas_total">—</p></article>
+      <article class="tb-card" id="kpi-capturas" data-embeddable><h3 class="tb-kpi-label">Fotos y videos</h3><p class="tb-kpi-num"><span data-draw="campo" data-source="capturas_total">—</span><small> fotos · <span data-draw="campo" data-source="videos_total">—</span> videos</small></p></article>
+    </div>
+    <div class="tb-quien-grid" data-draw="quien-juega" data-source="partidas capturas"></div>
+    <article class="tb-card" id="galeria-card" data-embeddable>
+      <div class="tb-card-top"><h2>Fotos y videos del juego</h2></div>
+      <p class="tb-note">Solo lo nuestro: lo que jugaste vos, lo que juega el piloto automático, lo que juegan los agentes, la ciudad vista desde el editor y lo que guardan los departamentos. Nada del juego original.</p>
+      <div data-draw="galeria" data-source="capturas"></div>
+    </article>
+    <div class="tb-grid2">
+      <article class="tb-card" id="compilaciones-card" data-embeddable>
+        <h2>Compilaciones</h2>
+        <div data-draw="comp-tira" data-source="compilaciones"></div>
+        <div class="tb-scroll tb-alto"><table class="tb-table" data-source="compilaciones" data-row-key="fecha">
+          <thead><tr><th data-field="fecha">Fecha</th><th data-field="resultado">Resultado</th><th data-field="errores" class="tb-n">Errores</th><th data-field="log">Registro</th></tr></thead>
+          <tbody data-draw="t-compilaciones"></tbody></table></div>
+      </article>
+      <article class="tb-card" id="partidas-card" data-embeddable>
+        <h2>Partidas anotadas</h2>
+        <ul class="tb-lista" data-draw="partidas" data-source="partidas"></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. ARTE Y ASSETS -->
+  <section class="tb-view" id="assets" role="tabpanel" aria-label="Arte y assets" hidden>
+    <p class="tb-intro">Todo lo que se ve y se oye es nuestro: hecho por código, en Blender o con el laboratorio de texturas. El material del juego original y las notas de Rosario se usan solo para mirar: viven aparte y nunca se publican.</p>
+    <div class="tb-kpis">
+      <article class="tb-card" id="kpi-texturas" data-embeddable><h3 class="tb-kpi-label">Texturas de la ciudad</h3><p class="tb-kpi-num" data-draw="campo" data-source="assets_tipos" data-field="cantidad" data-where="tipo=Texturas de la ciudad">—</p></article>
+      <article class="tb-card" id="kpi-iconos" data-embeddable><h3 class="tb-kpi-label">Íconos de objetos</h3><p class="tb-kpi-num" data-draw="campo" data-source="assets_tipos" data-field="cantidad" data-where="tipo=Íconos de objetos">—</p></article>
+      <article class="tb-card" id="kpi-sonidos" data-embeddable><h3 class="tb-kpi-label">Sonidos</h3><p class="tb-kpi-num" data-draw="campo" data-source="assets_tipos" data-field="cantidad" data-where="tipo=Sonidos">—</p></article>
+      <article class="tb-card" id="kpi-modelos" data-embeddable><h3 class="tb-kpi-label">Modelos 3D</h3><p class="tb-kpi-num" data-draw="campo" data-source="assets_tipos" data-field="cantidad" data-where="tipo=Modelos 3D">—</p></article>
+    </div>
+    <div class="tb-grid2">
+      <article class="tb-card" id="assets-tipos-card" data-embeddable>
+        <h2>Assets por tipo</h2>
+        <div class="tb-hbars" data-draw="assets-barras" data-source="assets_tipos"></div>
+        <div class="tb-scroll"><table class="tb-table" data-source="assets_tipos" data-row-key="tipo">
+          <thead><tr><th data-field="tipo">Tipo</th><th data-field="tamano_mb" class="tb-n">Peso</th><th data-field="nuevos_7d" class="tb-n">Nuevos (7 días)</th><th data-field="registrados" class="tb-n">En el registro</th></tr></thead>
+          <tbody data-draw="t-assets-tipos"></tbody></table></div>
+      </article>
+      <article class="tb-card" id="assets-recientes-card" data-embeddable>
+        <h2>Assets recientes</h2>
+        <div class="tb-scroll tb-alto"><table class="tb-table" data-source="assets_recientes" data-row-key="ruta">
+          <thead><tr><th data-field="ruta">Archivo</th><th data-field="tipo">Tipo</th><th data-field="fecha">Fecha</th><th data-field="registrado">Registrado</th></tr></thead>
+          <tbody data-draw="t-assets-recientes"></tbody></table></div>
+      </article>
+    </div>
+    <article class="tb-card" id="texturas-card" data-embeddable>
+      <div class="tb-card-top"><h2>Texturas de Rosario</h2><input class="tb-input" id="texturas-buscar" type="search" placeholder="Buscar textura" aria-label="Buscar textura"></div>
+      <p class="tb-note">Hechas con el laboratorio de texturas propio, mirando materiales de Rosario.</p>
+      <div class="tb-texturas" data-draw="texturas" data-source="texturas"></div>
+    </article>
+  </section>
+
+  <!-- 6. PRUEBAS -->
+  <section class="tb-view" id="calidad" role="tabpanel" aria-label="Pruebas" hidden>
+    <p class="tb-intro">Que pasen las pruebas automáticas no alcanza: en la auditoría pasaban todas y el juego tenía 8 fallas graves. Por eso cada cosa se juega a mano.</p>
+    <div class="tb-kpis">
+      <article class="tb-card" id="kpi-pruebas" data-embeddable><h3 class="tb-kpi-label">Pruebas automáticas</h3><p class="tb-kpi-num"><span data-draw="campo" data-source="resumen" data-field="pruebas_correctas" data-row="0">—</span><small> de <span data-draw="campo" data-source="resumen" data-field="pruebas_total" data-row="0">—</span> pasan</small></p><p class="tb-kpi-sub" data-draw="campo" data-source="resumen" data-field="pruebas_fecha" data-row="0" data-fmt="hace">—</p></article>
+      <article class="tb-card" id="kpi-errores" data-embeddable><h3 class="tb-kpi-label">Errores abiertos</h3><p class="tb-kpi-num" data-draw="campo" data-source="resumen" data-field="errores_abiertos" data-row="0">—</p><p class="tb-kpi-sub">graves: <span data-draw="campo" data-source="resumen" data-field="errores_graves" data-row="0">—</span></p></article>
+      <article class="tb-card" id="kpi-fps" data-embeddable><h3 class="tb-kpi-label">Cuadros por segundo</h3><p class="tb-kpi-num" data-draw="campo" data-source="resumen" data-field="fps" data-row="0" data-fmt="fps">—</p></article>
+      <article class="tb-card" id="kpi-triangulos" data-embeddable><h3 class="tb-kpi-label">Triángulos de la ciudad</h3><p class="tb-kpi-num" data-draw="campo" data-source="resumen" data-field="triangulos" data-row="0" data-fmt="corto">—</p><p class="tb-kpi-sub">tope: <span data-draw="campo" data-source="resumen" data-field="tope_triangulos" data-row="0" data-fmt="corto">—</span></p></article>
+    </div>
+    <div class="tb-grid2">
+      <article class="tb-card" id="pruebas-card" data-embeddable>
+        <h2>Pruebas automáticas en el tiempo</h2>
+        <div class="tb-chart" data-draw="pruebas-chart" data-source="pruebas"></div>
+        <h2>Fallas de la última corrida</h2>
+        <ul class="tb-lista" data-draw="fallas" data-source="pruebas_fallas"></ul>
+      </article>
+      <article class="tb-card" id="rendimiento-card" data-embeddable>
+        <h2>Rendimiento</h2>
+        <div class="tb-scroll"><table class="tb-table" data-source="rendimiento" data-row-key="fecha">
+          <thead><tr><th data-field="fecha">Fecha</th><th data-field="escena">Dónde</th><th data-field="fps" class="tb-n">Cuadros/s</th><th data-field="triangulos" class="tb-n">Triángulos</th><th data-field="mallas" class="tb-n">Mallas</th><th data-field="fuente">Cómo</th></tr></thead>
+          <tbody data-draw="t-rendimiento"></tbody></table></div>
+        <h2>Revisiones independientes</h2>
+        <div class="tb-scroll"><table class="tb-table" data-source="revisiones" data-row-key="fecha">
+          <thead><tr><th data-field="fecha">Fecha</th><th data-field="alcance">Qué se revisó</th><th data-field="veredicto">Veredicto</th><th data-field="hallazgos" class="tb-n">Hallazgos</th></tr></thead>
+          <tbody data-draw="t-revisiones"></tbody></table></div>
+      </article>
+    </div>
+    <article class="tb-card" id="errores-card" data-embeddable>
+      <div class="tb-card-top"><h2>Errores conocidos</h2>
+        <div class="tb-seg-ctl" id="errores-filtro" role="group" aria-label="Filtrar errores">
+          <button data-filtro="abiertos" aria-pressed="true">Abiertos</button><button data-filtro="arreglados" aria-pressed="false">Arreglados</button><button data-filtro="todos" aria-pressed="false">Todos</button>
+        </div></div>
+      <div class="tb-scroll tb-alto"><table class="tb-table" data-source="errores" data-row-key="id">
+        <thead><tr><th data-field="gravedad">Gravedad</th><th data-field="titulo">Qué pasa</th><th data-field="estado">Estado</th><th data-field="etapa" class="tb-n">Etapa</th><th data-field="depto">Departamento</th></tr></thead>
+        <tbody data-draw="t-errores"></tbody></table></div>
+    </article>
+  </section>
+
+  <!-- 7. OFICINA DEL DIRECTOR -->
+  <section class="tb-view" id="direccion" role="tabpanel" aria-label="Oficina del Director" hidden>
+    <p class="tb-intro"><span data-solo-claude>Lo que necesita tu visto bueno. Aprobá o rechazá desde acá, también desde el celular. Dirección lee tu respuesta en el próximo paso y la aplica.</span><span data-solo-web>Lo que necesita tu visto bueno. Para aprobar o rechazar, tocá «Responder en Claude»: se abre el tablero de Claude, que es donde se guardan tus respuestas. Dirección las lee en el próximo paso y las aplica.</span></p>
+    <div class="tb-kpis">
+      <article class="tb-card" id="kpi-esperan" data-embeddable><h3 class="tb-kpi-label">Esperan tu respuesta</h3><p class="tb-kpi-num" data-draw="campo" data-source="decisiones_cuenta" data-field="esperan" data-row="0">—</p></article>
+      <article class="tb-card" id="kpi-respondidas" data-embeddable><h3 class="tb-kpi-label">Respondidas, falta aplicar</h3><p class="tb-kpi-num" data-draw="campo" data-source="decisiones_cuenta" data-field="respondidas" data-row="0">—</p></article>
+      <article class="tb-card" id="kpi-aprobadas" data-embeddable><h3 class="tb-kpi-label">Aprobadas</h3><p class="tb-kpi-num" data-draw="campo" data-source="decisiones_cuenta" data-field="aprobadas" data-row="0">—</p></article>
+      <article class="tb-card" id="kpi-rechazadas" data-embeddable><h3 class="tb-kpi-label">Rechazadas</h3><p class="tb-kpi-num" data-draw="campo" data-source="decisiones_cuenta" data-field="rechazadas" data-row="0">—</p></article>
+    </div>
+    <article class="tb-card" id="pendientes-card" data-embeddable>
+      <h2>Esperan tu respuesta</h2>
+      <p class="tb-unsaved tb-fallo" id="no-guardado" hidden>No se pudo guardar tu respuesta. Probá de nuevo.</p>
+      <div class="tb-decs" data-draw="pendientes" data-source="decisiones respuestas"></div>
+    </article>
+    <article class="tb-card" id="historial-card" data-embeddable>
+      <h2>Ya decidido</h2>
+      <div class="tb-scroll"><table class="tb-table" data-source="decisiones" data-row-key="id">
+        <thead><tr><th data-field="fecha_respuesta">Fecha</th><th data-field="tipo">Tipo</th><th data-field="titulo">Qué</th><th data-field="estado">Respuesta</th><th data-field="respuesta">Nota</th></tr></thead>
+        <tbody data-draw="t-historial"></tbody></table></div>
+    </article>
+  </section>
+
+  <!-- 8. CONOCIMIENTO -->
+  <section class="tb-view" id="conocimiento" role="tabpanel" aria-label="Conocimiento del proyecto" hidden>
+    <div class="tb-kpis" data-draw="kn-kpis" data-source="documentos historia memoria capas parecido"></div>
+    <article class="tb-card" id="parecido-card" data-embeddable>
+      <h2>Parecido con el original, punto por punto</h2>
+      <p class="tb-note">Cada punto es algo concreto que un jugador ve o hace. Vale lo que se comprobó jugando; lo que solo se leyó en el código vale menos.</p>
+      <div data-draw="kn-parecido" data-source="parecido parecido_peores"></div>
+    </article>
+    <article class="tb-card" id="capas-card" data-embeddable>
+      <h2>Cómo está armado el código</h2>
+      <p class="tb-note">Cada capa solo usa a las que tiene a la izquierda. Las reglas del juego (Sim) no dependen de lo que se ve, así humanos y bots juegan con las mismas reglas.</p>
+      <div data-draw="capas-barra" data-source="capas"></div>
+      <div class="tb-capas" data-draw="capas" data-source="capas"></div>
+    </article>
+    <article class="tb-card" id="docs-card" data-embeddable>
+      <div class="tb-card-top"><h2>Documentación</h2><input class="tb-input" id="docs-buscar" type="search" placeholder="Buscar documento" aria-label="Buscar documento"></div>
+      <div data-draw="docs-dias" data-source="documentos"></div>
+      <div data-draw="docs" data-source="documentos"></div>
+    </article>
+    <div class="tb-grid2">
+      <article class="tb-card" id="historia-card" data-embeddable>
+        <h2>Decisiones que marcaron el proyecto</h2>
+        <div class="tb-linea" data-draw="historia" data-source="historia"></div>
+      </article>
+      <article class="tb-card" id="memoria-card" data-embeddable>
+        <h2>Memoria del proyecto</h2>
+        <p class="tb-note">Lo que Claude recuerda de una conversación a otra.</p>
+        <div data-draw="memoria" data-source="memoria"></div>
+      </article>
+    </div>
+  </section>
+</div>
+<footer class="tb-pie"><span>Los datos viajan cifrados; sin la contraseña no se pueden leer.</span><button type="button" class="tb-btn" id="cerrar-llave">Olvidar la contraseña en este dispositivo</button></footer>
+</main>
+<script src="dash_web.js?v=ad0791bd92"></script>
+<script src="comun.js?v=f494d88019"></script>
+<script src="paneles.js?v=d6baac4fe4"></script>
+<script src="v_vivo.js?v=7ee529aa32"></script>
+<script src="v_resumen.js?v=3404d225b2"></script>
+<script src="v_agentes.js?v=7daa4eb79b"></script>
+<script src="v_codigo.js?v=20aa3c906d"></script>
+<script src="v_juego.js?v=e63e946768"></script>
+<script src="v_assets.js?v=7c9948ca57"></script>
+<script src="v_calidad.js?v=1923f71cce"></script>
+<script src="v_direccion.js?v=32079921bc"></script>
+<script src="v_conocimiento.js?v=62a185eb09"></script>
+<script src="cerradura.js?v=7b7335c609"></script>
+</body>
+</html>
